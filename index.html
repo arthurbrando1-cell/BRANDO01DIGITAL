@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Curso de Marketing Digital</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Inter', sans-serif;
+        }
+
+        html{scroll-behavior:smooth;}
+
+        body{
+            background:#050805;
+            color:#fff;
+            overflow-x:hidden;
+        }
+
+        /* FUNDO ANIMADO FULL SCREEN (LINHAS EM TODA TELA) */
+        #bgCanvas{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100vw;
+            height:100vh;
+            z-index:-3;
+            pointer-events:none;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0,255,102,0.18), transparent 35%),
+                radial-gradient(circle at 80% 70%, rgba(0,255,102,0.10), transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0,255,102,0.06), transparent 60%);
+            animation:bgMove 8s ease-in-out infinite alternate;
+            z-index:-2;
+        }
+
+        @keyframes bgMove{
+            0%{transform:scale(1) rotate(0deg);}
+            100%{transform:scale(1.15) rotate(2deg);}
+        }
+
+        header{
+            background:linear-gradient(90deg,#00ff66,#006622);
+            padding:20px;
+            text-align:center;
+            position:sticky;
+            top:0;
+            z-index:10;
+            box-shadow:0 0 25px rgba(0,255,102,0.2);
+        }
+
+        header h1{font-size:26px;font-weight:800;}
+
+        .hero{
+            padding:100px 20px;
+            text-align:center;
+            background:radial-gradient(circle at top,#0a2f14,#050805);
+        }
+
+        .hero h2{
+            font-size:52px;
+            color:#00ff66;
+            margin-bottom:20px;
+        }
+
+        .hero p{max-width:700px;margin:0 auto 30px;color:#cfcfcf;}
+
+        .price-box{
+            background:rgba(11,26,16,0.8);
+            border:1px solid #00ff66;
+            display:inline-block;
+            padding:20px 40px;
+            border-radius:14px;
+        }
+
+        .price{
+            font-size:40px;
+            font-weight:800;
+            color:#00ff66;
+        }
+
+        .btn{
+            margin-top:25px;
+            display:inline-block;
+            padding:15px 30px;
+            background:#00ff66;
+            color:#000;
+            font-weight:800;
+            border-radius:12px;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 0 15px rgba(0,255,102,0.25);
+        }
+
+        .btn:hover{
+            transform:scale(1.08);
+            box-shadow:0 0 25px rgba(0,255,102,0.5);
+        }
+
+        .section{
+            padding:80px 20px;
+            text-align:center;
+        }
+
+        .cards{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:25px;
+            perspective:1000px;
+        }
+
+        .card{
+            width:280px;
+            padding:25px;
+            border-radius:14px;
+            background:rgba(11,26,16,0.6);
+            border:1px solid #133d20;
+            transition:0.4s;
+        }
+
+        .card:hover{
+            transform:rotateY(10deg) rotateX(10deg) scale(1.05);
+            border-color:#00ff66;
+        }
+
+        .card i{
+            font-size:34px;
+            color:#00ff66;
+            margin-bottom:10px;
+        }
+
+        .cta{
+            background:#001a0a;
+            padding:80px 20px;
+            text-align:center;
+            border-top:1px solid #00ff66;
+        }
+
+        input{
+            padding:12px;
+            width:220px;
+            border:none;
+            border-radius:10px;
+            text-align:center;
+            margin-top:10px;
+        }
+
+        .hidden{display:none;}
+
+        footer{
+            text-align:center;
+            padding:20px;
+            color:#777;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<header>
+    <h1>Brando Digital - Marketing de Alta Performance</h1>
+</header>
+
+<section class="hero">
+    <h2>Mega Curso de Marketing Digital</h2>
+    <p>Aprenda estratégias reais para vender todos os dias na internet mesmo começando do zero.</p>
+
+    <div class="price-box">
+        <span class="price">R$ 10,00</span>
+    </div>
+
+    <br>
+    <a class="btn" href="#cta">Garantir Agora</a>
+</section>
+
+<section class="section">
+    <h2>O que você vai receber</h2>
+
+    <div class="cards">
+        <div class="card"><i class="fa-solid fa-video"></i><p>Curso completo</p></div>
+        <div class="card"><i class="fa-solid fa-users"></i><p>Grupo exclusivo</p></div>
+        <div class="card"><i class="fa-solid fa-chart-line"></i><p>Estratégias reais</p></div>
+    </div>
+</section>
+
+<section class="cta" id="cta">
+    <h2>Ativar desconto</h2>
+    <p>Código: 2026</p>
+
+    <input id="codeInput" type="text" placeholder="Digite o código">
+    <br>
+    <button class="btn" onclick="validarCodigo()">Aplicar código</button>
+
+    <div id="contactArea" class="hidden">
+        <p style="margin-top:20px;">Código válido</p>
+        <a id="whatsBtn" class="btn" target="_blank">WhatsApp</a>
+    </div>
+</section>
+
+<footer>© 2026 Brando Digital</footer>
+
+<script>
+function validarCodigo(){
+    const code = document.getElementById('codeInput').value.trim();
+    const area = document.getElementById('contactArea');
+    const btn = document.getElementById('whatsBtn');
+
+    if(code === '2026'){
+        area.classList.remove('hidden');
+        btn.href = 'https://wa.me/554796084319?text=' + encodeURIComponent('Quero o desconto do curso usando o código 2026');
+    }
+}
+
+// LINHAS ANIMADAS FULL SCREEN
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener('resize', resize);
+
+let lines = [];
+
+for(let i=0;i<120;i++){
+    lines.push({
+        x: Math.random()*window.innerWidth,
+        y: Math.random()*window.innerHeight,
+        len: Math.random()*150+50,
+        speedX: (Math.random()-0.5)*1.5,
+        speedY: Math.random()*2+0.5
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.strokeStyle='rgba(0,255,102,0.12)';
+    ctx.lineWidth=1;
+
+    for(let l of lines){
+        ctx.beginPath();
+        ctx.moveTo(l.x,l.y);
+        ctx.lineTo(l.x + l.speedX*10, l.y + l.len);
+        ctx.stroke();
+
+        l.x += l.speedX;
+        l.y += l.speedY;
+
+        if(l.y > canvas.height || l.x > canvas.width || l.x < 0){
+            l.x = Math.random()*canvas.width;
+            l.y = -20;
+        }
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
